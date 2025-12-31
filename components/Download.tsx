@@ -47,7 +47,7 @@ export default function Download() {
                </div>
                
                <div className="flex flex-col gap-4 justify-center">
-                  <Button size="lg" className="w-full justify-center" icon={<DownloadIcon className="w-5 h-5" />} onClick={() => window.open('/WiFiHealthMonitor-v2.0.0-win-x64.zip')}>
+                  <Button size="lg" className="w-full justify-center" icon={<DownloadIcon className="w-5 h-5" />} onClick={() => window.open('https://github.com/temiye18/wifi-health-monitor-website/releases/tag/v2.0.0', '_blank')}>
                      Download .zip
                   </Button>
                   <div className="flex gap-3">
