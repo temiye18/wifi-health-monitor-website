@@ -58,7 +58,7 @@ export default function Navbar() {
             <Github className="w-4 h-4" />
             <span>Star on GitHub</span>
           </Button>
-          <Button variant="primary" size="sm" icon={<Download className="w-4 h-4" />} onClick={() => window.open('https://github.com/temiye18/wifi-health-monitor-website/releases/tag/v2.0.0', '_blank')}>
+          <Button variant="primary" size="sm" icon={<Download className="w-4 h-4" />} onClick={() => window.open('https://github.com/temiye18/wifi-health-monitor/releases/tag/v2.0.0', '_blank')}>
             Download Free
           </Button>
         </div>
@@ -96,7 +96,7 @@ export default function Navbar() {
                 <Button variant="outline" className="w-full justify-center" onClick={() => window.open('https://github.com/temiye18/wifi-health-monitor', '_blank')}>
                   <Github className="w-4 h-4" /> View Source
                 </Button>
-                <Button variant="primary" className="w-full justify-center" onClick={() => window.open('https://github.com/temiye18/wifi-health-monitor-website/releases/tag/v2.0.0', '_blank')}>
+                <Button variant="primary" className="w-full justify-center" onClick={() => window.open('https://github.com/temiye18/wifi-health-monitor/releases/tag/v2.0.0', '_blank')}>
                   Download for Windows
                 </Button>
               </div>
