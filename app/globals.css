@@ -1,93 +1,243 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&family=Space+Grotesk:wght@300..700&display=swap');
 @import "tailwindcss";
+@import "lenis/dist/lenis.css";
 
-:root {
-  /* Cyberpunk Palette based on WiFi Health Monitor Assets */
-  --color-primary: #2563EB; /* Neon Blue */
-  --color-primary-glow: #3b82f6; 
-  --color-secondary: #10B981; /* Neon Green */
-  --color-secondary-glow: #34d399;
-  --color-accent: #f472b6; /* Pink/Magenta for cyberpunk vibes */
-  
-  --color-background: #050505; /* Deep Black */
-  --color-surface: #0f1115; /* Slightly lighter black */
-  --color-surface-hover: #1a1d24;
-  
-  --color-text-main: #ffffff;
-  --color-text-muted: #9ca3af;
-  
-}
+@theme {
+  --color-canvas: #08090c;
+  --color-surface: #101217;
+  --color-subtle: #171a21;
+  --color-line: #22252e;
+  --color-line-strong: #30343e;
+  --color-ink: #f3f4f7;
+  --color-ink-2: #c6cad3;
+  --color-ink-3: #8c92a0;
+  --color-on-brand: #ffffff;
+  --color-brand: #5f57f2;
+  --color-brand-strong: #6e67ff;
+  --color-brand-ink: #a9a4ff;
+  --color-brand-soft: #1b1a37;
+  --color-brand-line: #35316f;
+  --color-health: #34d399;
+  --color-health-ink: #6ee7b7;
+  --color-health-soft: #0f2a21;
+  --color-warn: #fbbf24;
+  --color-warn-ink: #fcd34d;
+  --color-warn-soft: #2c2209;
 
-@theme inline {
-  --color-background: var(--color-background);
-  --color-surface: var(--color-surface);
-  --color-surface-hover: var(--color-surface-hover);
-  
-  --color-primary: var(--color-primary);
-  --color-primary-glow: var(--color-primary-glow);
-  --color-secondary: var(--color-secondary);
-  --color-secondary-glow: var(--color-secondary-glow);
-  --color-accent: var(--color-accent);
-  
-  --font-sans: 'Space Grotesk', sans-serif;
-  --font-body: 'Outfit', sans-serif;
-  
-  --animate-pulse-slow: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-  --animate-float: float 6s ease-in-out infinite;
-}
+  --font-display: var(--font-mona), "Segoe UI", system-ui, sans-serif;
+  --font-sans: var(--font-geist), "Segoe UI", system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), "Cascadia Mono", monospace;
 
-@keyframes float {
-  0% { transform: translateY(0px); }
-  50% { transform: translateY(-20px); }
-  100% { transform: translateY(0px); }
-}
+  --text-hero: clamp(2.75rem, 1.2rem + 6vw, 5.75rem);
+  --text-hero--line-height: 1;
+  --text-hero--letter-spacing: -0.04em;
+  --text-display: clamp(2.125rem, 1.4rem + 2.8vw, 3.5rem);
+  --text-display--line-height: 1.06;
+  --text-display--letter-spacing: -0.035em;
+  --text-title: clamp(1.375rem, 1.15rem + 0.6vw, 1.625rem);
+  --text-title--line-height: 1.2;
+  --text-title--letter-spacing: -0.02em;
+  --text-lead: clamp(1.0625rem, 0.98rem + 0.4vw, 1.25rem);
+  --text-lead--line-height: 1.6;
 
-body {
-  background: var(--color-background);
-  color: var(--color-text-main);
-  font-family: var(--font-body);
-  overflow-x: hidden;
-}
+  --radius-card: 1.25rem;
+  --radius-panel: 1.75rem;
+  --radius-window: 0.875rem;
 
-h1, h2, h3, h4, h5, h6 {
-  font-family: 'Space Grotesk', sans-serif;
-  letter-spacing: -0.02em;
-}
+  --shadow-card: inset 0 1px 0 rgb(255 255 255 / 0.04), 0 1px 2px rgb(0 0 0 / 0.5);
+  --shadow-card-hover: inset 0 1px 0 rgb(255 255 255 / 0.07), 0 16px 40px -20px rgb(0 0 0 / 0.9);
+  --shadow-float: 0 1px 0 rgb(255 255 255 / 0.06), 0 40px 100px -30px rgb(0 0 0 / 0.95);
+  --shadow-button: 0 1px 2px rgb(0 0 0 / 0.5), inset 0 1px 0 rgb(255 255 255 / 0.08);
+  --shadow-button-brand: 0 1px 2px rgb(0 0 0 / 0.5), inset 0 1px 0 rgb(255 255 255 / 0.22);
+  --shadow-window: inset 0 1px 0 rgb(255 255 255 / 0.16), 0 40px 100px -30px rgb(0 0 0 / 0.95);
+  --shadow-nav: inset 0 1px 0 rgb(255 255 255 / 0.05), 0 12px 32px -16px rgb(0 0 0 / 0.8);
 
-/* Custom Utilities for Cyberpunk Glow */
-@layer utilities {
-  .text-glow {
-    text-shadow: 0 0 10px rgba(37, 99, 235, 0.5), 0 0 20px rgba(37, 99, 235, 0.3);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-soft: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --animate-rise-in: rise-in 1s var(--ease-out-expo) both;
+
+  @keyframes rise-in {
+    from {
+      opacity: 0;
+      transform: translateY(1rem);
+      filter: blur(0.5rem);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+      filter: blur(0);
+    }
   }
-  
-  .text-glow-green {
-    text-shadow: 0 0 10px rgba(16, 185, 129, 0.5), 0 0 20px rgba(16, 185, 129, 0.3);
-  }
-  
-  .box-glow {
-    box-shadow: 0 0 15px rgba(37, 99, 235, 0.2);
-  }
-  
-  .box-glow-hover:hover {
-    box-shadow: 0 0 25px rgba(37, 99, 235, 0.4);
-  }
-  
-  .border-glow {
-    border: 1px solid rgba(37, 99, 235, 0.3);
+
+
+
+  @keyframes grow-x {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
   }
 }
 
-/* Scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
+@layer base {
+  html {
+    color-scheme: dark;
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    accent-color: var(--color-brand);
+    scrollbar-color: var(--color-line-strong) var(--color-canvas);
+    scroll-padding-top: 6rem;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background: var(--color-canvas);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--color-brand);
+    color: var(--color-on-brand);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand-ink);
+    outline-offset: 3px;
+    border-radius: var(--radius-logo);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  a {
+    text-underline-offset: 0.22em;
+    text-decoration-thickness: 1px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 12px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--color-canvas);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-line-strong);
+    border: 3px solid var(--color-canvas);
+    border-radius: 999px;
+  }
 }
-::-webkit-scrollbar-track {
-  background: var(--color-background);
+
+@layer components {
+  .faq-item::details-content {
+    block-size: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition:
+      block-size 420ms var(--ease-out-expo),
+      opacity 300ms var(--ease-out-expo),
+      content-visibility 420ms allow-discrete;
+  }
+
+  .faq-item[open]::details-content {
+    block-size: auto;
+    opacity: 1;
+  }
+
+  .faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+
 }
-::-webkit-scrollbar-thumb {
-  background: var(--color-surface-hover);
-  border-radius: 4px;
+
+@utility interpolate-size {
+  interpolate-size: allow-keywords;
 }
-::-webkit-scrollbar-thumb:hover {
-  background: var(--color-primary);
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@utility hero-stagger-1 {
+  animation-delay: 80ms;
+}
+
+@utility hero-stagger-2 {
+  animation-delay: 180ms;
+}
+
+@utility hero-stagger-3 {
+  animation-delay: 280ms;
+}
+
+@utility hero-stagger-4 {
+  animation-delay: 380ms;
+}
+
+@utility hero-stagger-5 {
+  animation-delay: 520ms;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .grow-on-view {
+      transform-origin: left;
+      animation: grow-x linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 45%;
+    }
+  }
+}
+
+@theme {
+  --text-wordmark: 1.0625rem;
+  --text-body-sm: 0.9375rem;
+  --text-micro: 0.6875rem;
+  --radius-frame: 1.375rem;
+  --radius-logo: 0.625rem;
+  --animate-marquee: marquee 40s linear infinite;
+  --perspective-stage: 100rem;
+
+}
+
+@layer components {
+
+
+
+
+
+
+
+  .hero-stage {
+    position: absolute;
+    top: 55%;
+    bottom: -4rem;
+    left: 50%;
+    z-index: -1;
+    width: 100vw;
+    translate: -50% 0;
+    background: var(--color-surface);
+    border-block: 1px solid var(--color-line);
+
+    @media (width >= 40rem) {
+      bottom: -7rem;
+    }
+  }
+
+  .marquee-mask {
+    mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  }
 }

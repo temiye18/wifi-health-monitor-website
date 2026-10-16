@@ -1,0 +1,13 @@
+export type { default as IScreen } from './i-screen';
+export type { default as IFeature } from './i-feature';
+export type { default as IShowcaseScreen } from './i-showcase-screen';
+export type { default as IProblem } from './i-problem';
+export type { default as IForecastPhase } from './i-forecast-phase';
+export type { default as IGuarantee } from './i-guarantee';
+export type { default as ISetupStep } from './i-setup-step';
+export type { default as ISpecGroup } from './i-spec-group';
+export type { default as IFaqItem } from './i-faq-item';
+export type { default as ILink } from './i-link';
+export type { default as ILinkGroup } from './i-link-group';
+export type { default as IFact } from './i-fact';
+export type { default as IScreenCrop } from './i-screen-crop';
